@@ -16,7 +16,7 @@ For a first check, ask `scimigo-free-slides` for five slides explaining binary s
 ## What you need
 
 - Slides: an agent that can write files, plus a presentation library or a browser/PDF renderer for the format you choose.
-- Animation: [Manim Community](https://docs.manim.community/) and its rendering dependencies. For synchronized narration, provide a recording or an approved voice service and use [Manim Voiceover](https://voiceover.manim.community/). Voice generation can involve a separate provider and cost.
+- Animation: [Manim Community](https://docs.manim.community/) and its rendering dependencies. For synchronized narration, use [Manim Voiceover](https://voiceover.manim.community/) with a recording or a voice service the user approves. See the skill's [voiceover reference](skills/scimigo-manim/references/voiceover.md) for the tested version pair, caching flag, and service requirements.
 
 The skills describe how to make and check an artifact. They do not include a hosted generation service, payment flow, publishing integration, or access to private course material.
 
