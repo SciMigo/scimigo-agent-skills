@@ -1,0 +1,4 @@
+interface:
+  display_name: "SciMigo HTML Slides"
+  short_description: "Make a standalone HTML presentation"
+  default_prompt: "Use $scimigo-html-slides to make four offline slides explaining a web request."

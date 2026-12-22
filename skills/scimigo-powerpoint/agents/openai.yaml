@@ -1,0 +1,4 @@
+interface:
+  display_name: "SciMigo PowerPoint"
+  short_description: "Build or restyle an editable PowerPoint deck"
+  default_prompt: "Use $scimigo-powerpoint to draft a five-slide pilot proposal."
