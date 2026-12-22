@@ -1,0 +1,4 @@
+interface:
+  display_name: "SciMigo Courseware"
+  short_description: "Plan a course and prepare selected lessons"
+  default_prompt: "Use $scimigo-courseware to plan six classes and draft only chapter two."

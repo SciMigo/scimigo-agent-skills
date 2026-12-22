@@ -1,25 +1,45 @@
 # SciMigo Agent Skills
 
-Create teaching slides and mathematical animations with an agent you already use. These skills provide workflows; they do not require a SciMigo account or connector. Your agent, rendering tools, or optional voice provider may have their own costs.
+Make slides, graphics, course plans and video drafts with the agent you already use. These are portable instructions. They use your agent and available local tools. Local creation needs no SciMigo account, but your agent or provider may charge for its own usage.
 
-## Skills
+## Install in one project
 
-| Skill | Result |
+Review the folders below before installing. From your project root, use a recent [GitHub CLI](https://cli.github.com/manual/gh_skill_install) with the preview `gh skill` command.
+
+```sh
+gh skill install SciMigo/scimigo-agent-skills --all --dir .agents/skills
+```
+
+Alternatively, download this repository and copy the individual folders you want from `skills/` into `.agents/skills/`. Keep each entire folder, including references and scripts. Preserve existing customizations if a name conflicts. Reopen your agent in that project.
+
+- [Codex](https://developers.openai.com/codex/skills/) and [Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md) both discover this project directory. In Codex, try `$scimigo-html-slides Make three offline slides about pollination.` In Grok Build, try `/scimigo-marketing-video Write a 15-second notebook launch storyboard. No render.`
+- In Claude Code, use `.claude/skills/` as the destination. For other agents with SKILL.md support, follow their project directory conventions.
+- Grok Bot is a separate client. Its remote MCP connection does not install local skills. See the account section below.
+
+## Pick a workflow
+
+| Skill | Example request |
 | --- | --- |
-| [`scimigo-free-slides`](skills/scimigo-free-slides/SKILL.md) | An editable presentation when the agent has PowerPoint tools, or an honestly labeled HTML/PDF deck. |
-| [`scimigo-manim`](skills/scimigo-manim/SKILL.md) | A Manim scene and rendered animation. Narration is optional and timed to the scene when requested. |
+| [scimigo](skills/scimigo/SKILL.md) | Help me choose a format for an investor demo. |
+| [scimigo-infographic](skills/scimigo-infographic/SKILL.md) | Make a square SVG checklist from these three tips and my logo. |
+| [scimigo-marketing-video](skills/scimigo-marketing-video/SKILL.md) | Write a product demo with timed shots, captions and a call to action. |
+| [scimigo-powerpoint](skills/scimigo-powerpoint/SKILL.md) | Restyle my editable PPTX without losing notes. |
+| [scimigo-html-slides](skills/scimigo-html-slides/SKILL.md) | Turn this brief into a self-contained browser presentation. |
+| [scimigo-courseware](skills/scimigo-courseware/SKILL.md) | Map this textbook to eight classes and draft slides for chapter two only. |
+| [scimigo-lecture-video](skills/scimigo-lecture-video/SKILL.md) | Turn my deck into timed narration and captions. |
+| [scimigo-free-slides](skills/scimigo-free-slides/SKILL.md) | Explain binary search in five teaching slides with a worked example. |
+| [scimigo-manim](skills/scimigo-manim/SKILL.md) | Animate how the area of a circle changes with its radius. |
 
-Install a skill by copying its entire folder into your agent's skill directory. Start a new agent session, ask for the skill by name, and give it a topic or source material. See your agent's documentation for its skill directory and permissions. The skills contain no API keys or bundled renderers.
+## Local tools and Studio
 
-For a first check, ask `scimigo-free-slides` for five slides explaining binary search with a worked example. Ask `scimigo-manim` for a short silent animation showing why the area of a circle grows with its radius. Check the result's mathematical claims, readability, file format, and rendering before sharing it.
+HTML and SVG need file-writing tools and a browser for preview. Editable PowerPoint needs a presentation tool. Video needs a renderer and audio for narration. For math animation, install [Manim Community](https://docs.manim.community/). Optional [Manim Voiceover](https://voiceover.manim.community/) setup is covered in the [voiceover guide](skills/scimigo-manim/references/voiceover.md).
 
-## What you need
+If a dependency is missing, ask for editable source or a brief you can paste into [Studio](https://scimigo.com/en/studio). Review the file list, upload only material you may share and approve the actual price in Studio. Installing skills grants no upload, payment or publishing permission.
 
-- Slides: an agent that can write files, plus a presentation library or a browser/PDF renderer for the format you choose.
-- Animation: [Manim Community](https://docs.manim.community/) and its rendering dependencies. For synchronized narration, use [Manim Voiceover](https://voiceover.manim.community/) with a recording or a voice service the user approves. See the skill's [voiceover reference](skills/scimigo-manim/references/voiceover.md) for the tested version pair, caching flag, and service requirements.
+## Optional account connection
 
-The skills describe how to make and check an artifact. They do not include a hosted generation service, payment flow, publishing integration, or access to private course material.
+For a remote MCP client with OAuth support, such as Grok Bot, add `https://api.scimigo.com/mcp` as a custom server. Review permissions in the browser and sign in with SciMigo. Try asking for your available credits using `get_account`. The current connector provides account information only. Do not paste passwords, access tokens or API keys into prompts.
 
 ## License
 
-The original files in this repository are MIT licensed. Manim and Manim Voiceover are separate projects with their own licenses and installation requirements. Do not copy media or source material into a public result unless you have the right to use it.
+Original files are MIT licensed. Third-party tools and assets have their own licenses. Use only materials you have permission to share.

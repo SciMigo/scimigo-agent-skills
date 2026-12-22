@@ -1,0 +1,4 @@
+interface:
+  display_name: "SciMigo Lecture Video"
+  short_description: "Synchronize slide narration and captions"
+  default_prompt: "Use $scimigo-lecture-video to prepare a narrated two-minute lesson on binary search."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SciMigo Marketing Video"
+  short_description: "Plan a product spot and render when supported"
+  default_prompt: "Use $scimigo-marketing-video to storyboard a 15-second notebook launch."

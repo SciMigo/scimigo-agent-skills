@@ -1,0 +1,4 @@
+interface:
+  display_name: "SciMigo Infographic"
+  short_description: "Create a checked graphic with original branding"
+  default_prompt: "Use $scimigo-infographic to make a square three-step herb care guide."

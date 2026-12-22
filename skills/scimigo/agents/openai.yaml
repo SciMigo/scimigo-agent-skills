@@ -1,0 +1,4 @@
+interface:
+  display_name: "SciMigo"
+  short_description: "Choose a format and start a SciMigo project"
+  default_prompt: "Use $scimigo to choose a format for a product demo."
